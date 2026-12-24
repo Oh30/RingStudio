@@ -1,8 +1,13 @@
 Ring Studio
+
 An offline dashboard editor for electric helicopters, nitro helicopters, FPV drones, electric airplanes and gas airplanes. Start with one of 60 styles, assign telemetry, adjust colors and export Lua files for your radio.
+
 Simulated flight with the Full rings layout
+
 Built-in tutorial
+
 On first launch, a highlighted tutorial button offers a step-by-step tour. Click or tap it to start, or use × to dismiss the hint. The hint appears once per browser storage location. If storage is blocked it may appear again.
+
 Open Tutorial · A–Z at the top of the editor. The 11 chapters follow your selected transmitter, radio OS and aircraft. Use How to install on my radio below the preview to jump to file transfer and activation. Save guide downloads a standalone HTML manual that you can read offline or print from your browser. Each new radio ZIP includes a matching GUIDE.html alongside INSTALL.txt and Design.json.
 Sensor selection on the radio
 Export a fresh ZIP for your model. In Setup, check the On-radio sensors section for the tool name and list of functions. To add a missing reading such as Link, select a tile, change Telemetry and export again.
