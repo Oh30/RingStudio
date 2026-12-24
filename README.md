@@ -1,2 +1,51 @@
-# RingStudio
-An offline dashboard editor for electric helicopters, nitro helicopters, FPV drones, electric airplanes and gas airplanes. Start with one of 60 styles, assign telemetry, adjust colors and export Lua files for your radio. Simulated flight with the Full rings layout
+Ring Studio
+An offline dashboard editor for electric helicopters, nitro helicopters, FPV drones, electric airplanes and gas airplanes. Start with one of 60 styles, assign telemetry, adjust colors and export Lua files for your radio.
+Simulated flight with the Full rings layout
+Built-in tutorial
+On first launch, a highlighted tutorial button offers a step-by-step tour. Click or tap it to start, or use × to dismiss the hint. The hint appears once per browser storage location. If storage is blocked it may appear again.
+Open Tutorial · A–Z at the top of the editor. The 11 chapters follow your selected transmitter, radio OS and aircraft. Use How to install on my radio below the preview to jump to file transfer and activation. Save guide downloads a standalone HTML manual that you can read offline or print from your browser. Each new radio ZIP includes a matching GUIDE.html alongside INSTALL.txt and Design.json.
+Sensor selection on the radio
+Export a fresh ZIP for your model. In Setup, check the On-radio sensors section for the tool name and list of functions. To add a missing reading such as Link, select a tile, change Telemetry and export again.
+EdgeTX — Copy SCRIPTS plus WIDGETS if included. With propulsion disabled, select your model, discover sensors and open the RS tool listed in INSTALL.txt under Radio → Tools. Tools can pause other Lua scripts. Tap a function, tap a sensor, return to the function list and choose Save. Restart the transmitter. Use Default to restore an exported choice or Off to clear a function. The tool saves a small rs…txt file in the profile folder. Preserve this file on updates. Use distinct model names and profile IDs. After changing sensor names or slots recheck your choices. Give duplicate sensors unique names.
+ETHOS — Use the source selectors in the Ring widget settings. The radio saves the assignments. The widget reads the source units. Check that the source represents the intended measurement.
+Link — Choose RQly for link quality, 1RSS for received signal strength or a voltage sensor to repurpose the slot. Changing units removes the original tile thresholds. Set independent alerts in the radio.
+VBat — Choose verified total propulsion battery voltage. Standalone EdgeTX widgets also accept a cell array and sum the cells. A receiver supply, BEC and propulsion pack may all be labelled V. Verify which one is being reported.
+Scope — Direct readings share assignments across pages. Computed readings follow their inputs in standalone widgets. RFSuite keeps its own statistics, cell calculations and profile logic. The separate EdgeTX voice script retains the exported percentage sensor. Verify alerts and readings on the ground before use.
+Run locally
+Open index.html in a modern browser. The entire application is in that file. No build step, server, account, network access or package installation is required.
+Select a mode, screen and layout. Click a tile to edit its reading, format and shape.
+Check Setup and Alerts. Values in the preview are simulated.
+Choose Save locally to replace the current mode's browser slot. Restore local loads it. Storage availability depends on the browser and file location.
+Use Save JSON for a portable backup and Open JSON to load a profile. Save preview exports a PNG.
+Choose Export EdgeTX ZIP or Export ETHOS ZIP and follow the included INSTALL.txt for that specific profile.
+Fit a display
+Pick a Transmitter display before exporting. The default is 800 × 480. The 57 presets include 16 FrSky ETHOS targets and 41 EdgeTX display choices. Other sizes include 480 × 272, 480 × 320, 320 × 240 and portrait 320 × 480. The EdgeTX hardware table describes display families. Hardware revisions vary. Confirm your own screen size.
+My displays accepts names and custom pixel dimensions, one per line. For example
+TX16 Max
+TX16S
+Jumper T18
+FrSky X14
+FrSky X18
+ETHOS Custom, 640, 360
+My custom display, 640, 360
+Apply the list to select the first entry. Select another from the My displays group. Unqualified TX16 Max means TX16S MAX, the original 480 × 272 family. Choose the separate MK3 MAX preset for 800 × 480. Enter a custom size if a widget zone is smaller than the full screen.
+Auto fit shortens selected standard labels on narrow tiles and rearranges portrait screens. Disable it to keep your original tile positions and labels. The preview PNG uses the selected pixel dimensions either way. The editor remembers the display in exported designs. Radio exports target one selection at a time. Display presets do not install firmware or guarantee support for a particular widget.
+Same design on three screen sizes
+Airplanes
+Select Plane · Gas or Plane · Electric. Use Setup for the model name, start page and tank capacity or cell fallback. Each has five manual pages. For gas, fuel volume is estimated from calibrated tank percentage and capacity. Flow alone cannot supply remaining fuel. For electric, assign separate flight pack and receiver voltages. Power is derived from volts and amps. Automatic cell count needs cell telemetry or a count source. Confirm sensor units and alarm thresholds independently.
+Airplane examples with simulated values
+FrSky ETHOS
+Select a FrSky display, confirm Radio OS shows ETHOS and export. Copy the exported scripts folder to radio storage, restart and add the widget in Configure Screens. Assign sources in widget settings. All six modes are standalone read-only widgets with manual page switching. Use radio alarms for audio. The helicopter pages do not run RFSuite on ETHOS. Check INSTALL.txt for details. Custom displays can use either OS.
+EdgeTX targets
+Mode	Export
+Electric	Rotorflight RFSuite dashboard theme
+Nitro	Rotorflight RFSuite theme with governor, throttle, head speed and BEC voltage
+Plane · Electric / Gas	Standalone EdgeTX widgets with sensor mapping in Setup
+FPV	Standalone EdgeTX widget
+Standalone Nitro	EdgeTX widget using individually mapped sensors
+The canvas follows the selected display. Rendering depends on the radio, firmware, telemetry and installed suite. Verify readings, units and warnings on the bench. Back up the SD card before installing. The tank and gearing tools provide planning estimates. The RFSuite Nitro theme does not infer tank percentage from battery telemetry.
+Verification
+The airplane exports were exercised using simulated telemetry and Lua API stubs. The ETHOS widgets were checked with three window sizes. No on-radio hardware testing has been performed. Verify on your firmware and model before use.
+Share
+Keep the files in this directory at the repository root. The app can also be served as a static page from the root. No secrets or environment variables are needed. The preview image is for this README only.
+Local saves stay in browser storage. Exported designs and radio ZIPs may contain model names, telemetry mappings and settings. Review them before sharing. The included ignore rules exclude generated JSON and ZIP files from ordinary Git adds.
