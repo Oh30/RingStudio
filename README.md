@@ -1,3 +1,10 @@
+## Try it
+1. Download **Ring-Studio-GitHub.zip** above
+2. Unzip it
+3. Open **index.html** in your browser — no install, no account, works offline
+
+First version — found a problem or have an idea? Open an Issue here or comment on the post and I'll fix it.
+
 Ring Studio
 
 An offline dashboard editor for electric helicopters, nitro helicopters, FPV drones, electric airplanes and gas airplanes. Start with one of 60 styles, assign telemetry, adjust colors and export Lua files for your radio.
