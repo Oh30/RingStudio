@@ -1,12 +1,17 @@
 # Ring Studio
 
-[**Download the offline editor · 0.1.0-beta.2**](https://github.com/Oh30/RingStudio/raw/refs/heads/main/Ring-Studio-GitHub.zip)
+[**Download the offline editor · 0.1.0-beta.3**](https://github.com/Oh30/RingStudio/raw/refs/heads/main/Ring-Studio-GitHub.zip)
 
 Extract **Ring-Studio-GitHub.zip** and open **index.html** in your browser. No install or account is required. Open your saved **Design.json** and **export a fresh radio ZIP** to update an existing dashboard. Copying the editor to the radio will not update the Lua files.
 
+## Gauge fixes in beta.3
+
+- [GX15 arc position · #2](https://github.com/Oh30/RingStudio/issues/2) — The battery ring stays centered on the percentage in normal and fullscreen views on RFSuite pages with a shortcut tile.
+- [Tile colors · #3](https://github.com/Oh30/RingStudio/issues/3) — The color pickers follow the selected tile and preset. For example, the **Split · Day** battery gauge and its picker both show green. **Use theme** restores that preset color. RFSuite arcs also change color at configured warning and critical levels.
+
 ## GX15 test downloads
 
-This build addresses [issue #1](https://github.com/Oh30/RingStudio/issues/1), reported on EdgeTX 2.12.6 with RFSuite 0.3.0. The Lua change covers both the missing airplane widget and the blank RFSuite dashboard. These 480 × 320 examples use separate profile IDs so you can test them alongside the standard presets.
+These 480 × 320 examples keep the [beta.2 loading fixes](https://github.com/Oh30/RingStudio/issues/1) and use separate profile IDs so you can test them alongside the standard presets. If you installed an earlier GX15 example, back up any changes to that profile before updating it.
 
 | Download for the GX15 | Where to look after restarting |
 | --- | --- |
@@ -17,7 +22,7 @@ This build addresses [issue #1](https://github.com/Oh30/RingStudio/issues/1), re
 2. Extract the chosen ZIP. Merge **SCRIPTS** and any **WIDGETS** folder into the drive root. Preserve the installed suite and existing model settings. Eject and restart the radio.
 3. Check the name in the table. Open **GUIDE.html** on your computer for the full instructions. The examples omit optional voice scripts. Verify sensors, units and alarms independently before flying.
 
-The editor now uses standard Lua string functions throughout the EdgeTX exports. The airplane widget registers before reading model data. Tests used Lua 5.3, the RFSuite 0.3.0 dashboard engine and simulated radio inputs. A physical GX15 retest is pending. If the problem continues, please add a photo and the exact screen or error to [issue #1](https://github.com/Oh30/RingStudio/issues/1).
+To check the ring, open **Pack check** on **Panel GX15H**. Look for the arc around the percentage inside **REMAINING** in both the widget and fullscreen. The report used EdgeTX 2.12.6 and RFSuite 0.3.0. Tests used Lua 5.3, the RFSuite 0.3.0 dashboard engine and simulated radio inputs. A physical GX15 retest is pending.
 
 ## About Ring Studio
 
