@@ -1,8 +1,18 @@
 # Ring Studio
 
-[**Download the offline editor · 0.1.0-beta.3**](https://github.com/Oh30/RingStudio/raw/refs/heads/main/Ring-Studio-GitHub.zip)
+[**Download the offline editor · 0.1.0-beta.4**](https://github.com/Oh30/RingStudio/raw/refs/heads/main/Ring-Studio-GitHub.zip)
 
 Extract **Ring-Studio-GitHub.zip** and open **index.html** in your browser. No install or account is required. Open your saved **Design.json** and **export a fresh radio ZIP** to update an existing dashboard. Copying the editor to the radio will not update the Lua files.
+
+## PAGE keys and swipes in beta.4
+
+**Open the widget fullscreen** from its menu. On the GX15 and TX15, briefly press the forward PAGE key or swipe left to go to the next page. Press the back PAGE key or swipe right to go to the previous page. The last page wraps to the first. You can still tap either side of the display or select a bottom tab in a panel layout.
+
+Try [Plane Electric](https://github.com/Oh30/RingStudio/raw/refs/heads/main/examples/GX15/Ring-GX15P.zip) and cycle through **Flight → Motor → Battery → GPS → Receiver → Flight**. This 480 × 320 example uses the same Lua files on GX15, TX15 and TX15 MAX. Its widget name is **PGX15P** on all three. [Installation steps](#gx15-test-downloads)
+
+The new controls also work in standalone EdgeTX exports for **Plane Gas**, **FPV** and **Standalone Nitro**. EdgeTX keeps control of the home screen. RFSuite helicopter themes still follow flight phases automatically. ETHOS controls are unchanged.
+
+Simulated inputs passed on all 41 EdgeTX display presets across the four standalone profiles. Tests also covered all 60 Plane Electric styles on GX15, TX15 and TX15 MAX. Physical transmitter checks are pending. [Original suggestion](https://github.com/Oh30/RingStudio/issues/3#issuecomment-8161367492)
 
 ## Gauge fixes in beta.3
 
