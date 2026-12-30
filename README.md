@@ -1,14 +1,24 @@
 # Ring Studio
 
-[**Download the offline editor · 0.1.0-beta.5**](https://github.com/Oh30/RingStudio/raw/refs/heads/main/Ring-Studio-GitHub.zip)
+[**Download the offline editor · 0.1.0-beta.6**](https://github.com/Oh30/RingStudio/raw/refs/heads/main/Ring-Studio-GitHub.zip)
 
 Extract **Ring-Studio-GitHub.zip** and open **index.html** in your browser. No install or account is required. Open your saved **Design.json** and **export a fresh radio ZIP** to update an existing dashboard. Copying the editor to the radio will not update the Lua files.
+
+## Model Image for all six profiles in beta.6
+
+Select any dashboard tile, open **Tile → Telemetry → MODEL IMAGE**, then export and install your design. This works on any page for Plane Electric, Plane Gas, FPV, Standalone Nitro and both helicopter profiles. Use **Copy to all screens** to repeat it in the same position.
+
+The offline preview shows an aircraft icon. Choose the real picture in your radio’s model settings. Standalone EdgeTX and ETHOS widgets use the active model’s picture and fall back to its name if needed. Standard RFSuite pages use the suite’s image handling. No telemetry sensor or image upload is required.
+
+Existing layouts stay as you designed them. Open your saved `Design.json` in beta.6 to add the tile. For an illustrated example, see **docs/tutorial.md** inside the editor ZIP. [Suggested by Leon](https://github.com/Oh30/RingStudio/issues/4#issuecomment-8194817910)
+
+Simulated checks covered all six profiles across 57 display presets. Physical radio verification of the new image support is pending.
 
 ## ELRS telemetry display in beta.5
 
 [Link and RX Volts could flash or show dashes](https://github.com/Oh30/RingStudio/issues/4) in Plane Electric while the EdgeTX Telemetry page still showed valid readings. Standalone EdgeTX dashboards and the RS sensor picker now keep each reading visible while EdgeTX marks it current. A missing or expired reading still shows `--`.
 
-**Keeping your layout?** Import your saved `Design.json` into beta.5 and export again with the same profile ID. Back up the active radio drive. Merge the new **WIDGETS** and **SCRIPTS** folders into its root, keep your `rs*.txt` mappings and restart EdgeTX. The [GX15 Plane Electric example](https://github.com/Oh30/RingStudio/raw/refs/heads/main/examples/GX15/Ring-GX15P.zip) uses its own layout and ID, **PGX15P**.
+**Keeping your layout?** Import your saved `Design.json` into beta.5 or newer and export again with the same profile ID. Back up the active radio drive. Merge the new **WIDGETS** and **SCRIPTS** folders into its root, keep your `rs*.txt` mappings and restart EdgeTX. The [GX15 Plane Electric example](https://github.com/Oh30/RingStudio/raw/refs/heads/main/examples/GX15/Ring-GX15P.zip) uses its own layout and ID, **PGX15P**.
 
 With propulsion disabled, compare **Link** and **RX Volts** with the same sensors on the Telemetry page. Check that each reading clears when EdgeTX marks that sensor lost and returns on reconnection. Simulated Lua tests passed across the 41 EdgeTX display presets for Plane Electric, Plane Gas, FPV and Standalone Nitro. A physical radio retest is pending.
 
