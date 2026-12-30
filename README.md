@@ -1,10 +1,23 @@
 # Ring Studio
 
-[**Download the offline editor · 0.1.0-beta.6**](https://github.com/Oh30/RingStudio/raw/refs/heads/main/Ring-Studio-GitHub.zip)
+[**Download the offline editor · 0.1.0-beta.7**](https://github.com/Oh30/RingStudio/raw/refs/heads/main/Ring-Studio-GitHub.zip)
 
 Extract **Ring-Studio-GitHub.zip** and open **index.html** in your browser. No install or account is required. Open your saved **Design.json** and **export a fresh radio ZIP** to update an existing dashboard. Copying the editor to the radio will not update the Lua files.
 
-## Model Image for all six profiles in beta.6
+## Monochrome EdgeTX · 0.1.0-beta.7
+
+**RadioMaster Boxer, Pocket, TX12 MKII and 15 more presets** now have a dedicated editor for 128 × 64 and 212 × 64 displays. Each of the six aircraft profiles has five customizable pages. Choose two, three, four or six readings per page, add battery or fuel bars and use a built-in aircraft icon or your own picture.
+
+1. Click **Monochrome** or select your radio under **Transmitter display → EdgeTX · Monochrome**. The editor keeps the color and monochrome layouts separately.
+2. Choose your aircraft and match the exact EdgeTX sensor names and units in **Setup**. Use **Tile** to pick readings and **Layout** to set the opening page.
+3. Click **Export mono ZIP**, extract the file and merge **SCRIPTS** into the SD card root. Copy all files under `/SCRIPTS/TELEMETRY/`, including the BMPs.
+4. Restart EdgeTX. Open **Model → Display**, set a free screen to **Script** and select the short name from **INSTALL.txt**. Open telemetry and turn the wheel or use PAGE. If PAGE changes radio screens, use the wheel.
+
+Requires Lua telemetry scripts. The monochrome profiles read EdgeTX telemetry directly, including on Rotorflight models. RFSuite themes and launch shortcuts remain available on color targets. Alerts run only while the script is visible. Keep native alarms enabled.
+
+**Test status** — Simulated checks passed across 108 monochrome and 342 color profile/display combinations. Physical monochrome radio verification is pending. See **docs/monochrome.md** in the editor ZIP for the illustrated guide and bench checklist. [EdgeTX Display menu](https://manual.edgetx.org/bw-radios/model-select/display) · [EdgeTX telemetry scripts](https://luadoc.edgetx.org/latest/api-overview/script-types/telemetry-scripts/)
+
+## Model Image for all six color profiles in beta.6
 
 Select any dashboard tile, open **Tile → Telemetry → MODEL IMAGE**, then export and install your design. This works on any page for Plane Electric, Plane Gas, FPV, Standalone Nitro and both helicopter profiles. Use **Copy to all screens** to repeat it in the same position.
 
@@ -62,7 +75,7 @@ On first launch, a highlighted tutorial button offers a step-by-step tour. Click
 
 Open Tutorial · A–Z at the top of the editor. The 11 chapters follow your selected transmitter, radio OS and aircraft. Use How to install on my radio below the preview to jump to file transfer and activation. Save guide downloads a standalone HTML manual that you can read offline or print from your browser. Each new radio ZIP includes a matching GUIDE.html alongside INSTALL.txt and Design.json.
 
-## Sensor selection on the radio
+## Sensor selection on color radios
 
 Export a fresh ZIP for your model. In Setup, check the On-radio sensors section for the tool name and list of functions. To add a missing reading such as Link, select a tile, change Telemetry and export again.
 EdgeTX — Copy SCRIPTS plus WIDGETS if included. With propulsion disabled, select your model, discover sensors and open the RS tool listed in INSTALL.txt under Radio → Tools. Tools can pause other Lua scripts. Tap a function, tap a sensor, return to the function list and choose Save. Restart the transmitter. Use Default to restore an exported choice or Off to clear a function. The tool saves a small rs…txt file in the profile folder. Preserve this file on updates. Use distinct model names and profile IDs. After changing sensor names or slots recheck your choices. Give duplicate sensors unique names.
@@ -78,16 +91,19 @@ Select a mode, screen and layout. Click a tile to edit its reading, format and s
 Check Setup and Alerts. Values in the preview are simulated.
 Choose Save locally to replace the current mode's browser slot. Restore local loads it. Storage availability depends on the browser and file location.
 Use Save JSON for a portable backup and Open JSON to load a profile. Save preview exports a PNG.
-Choose Export EdgeTX ZIP or Export ETHOS ZIP and follow the included INSTALL.txt for that specific profile.
+Choose Export mono ZIP, Export EdgeTX ZIP or Export ETHOS ZIP and follow the included INSTALL.txt for that specific profile.
 
 ## Fit a display
 
-Pick a Transmitter display before exporting. The default is 800 × 480. The 57 presets include 16 FrSky ETHOS targets and 41 EdgeTX display choices. Other sizes include 480 × 272, 480 × 320, 320 × 240 and portrait 320 × 480. The EdgeTX hardware table describes display families. Hardware revisions vary. Confirm your own screen size.
+Pick a Transmitter display before exporting. The default is 800 × 480. The 75 presets include 18 monochrome EdgeTX displays, 41 color EdgeTX displays and 16 FrSky ETHOS displays. Other sizes include 480 × 272, 480 × 320, 320 × 240 and portrait 320 × 480. The EdgeTX hardware table describes display families. Hardware revisions vary. Confirm your own screen size.
 My displays accepts names and custom pixel dimensions, one per line. For example
 
 ```text
 TX16 Max
 TX16S
+Boxer
+Pocket
+TX12 MKII
 Jumper T18
 FrSky X14
 FrSky X18
@@ -96,7 +112,7 @@ My custom display, 640, 360
 ```
 
 Apply the list to select the first entry. Select another from the My displays group. Unqualified TX16 Max means TX16S MAX, the original 480 × 272 family. Choose the separate MK3 MAX preset for 800 × 480. Enter a custom size if a widget zone is smaller than the full screen.
-Auto fit shortens selected standard labels on narrow tiles and rearranges portrait screens. Disable it to keep your original tile positions and labels. The preview PNG uses the selected pixel dimensions either way. The editor remembers the display in exported designs. Radio exports target one selection at a time. Display presets do not install firmware or guarantee support for a particular widget.
+Monochrome layouts always fit the selected size. On color displays, Auto fit shortens selected standard labels on narrow tiles and rearranges portrait screens. Disable it to keep your original tile positions and labels. The preview PNG uses the selected pixel dimensions either way. The editor remembers the display in exported designs. Radio exports target one selection at a time. Display presets do not install firmware or guarantee support for a particular widget.
 
 ## Airplanes
 
@@ -106,7 +122,7 @@ Select Plane · Gas or Plane · Electric. Use Setup for the model name, start pa
 
 Select a FrSky display, confirm Radio OS shows ETHOS and export. Copy the exported scripts folder to radio storage, restart and add the widget in Configure Screens. Assign sources in widget settings. All six modes are standalone read-only widgets with manual page switching. Use radio alarms for audio. The helicopter pages do not run RFSuite on ETHOS. Check INSTALL.txt for details. Custom displays can use either OS.
 
-## EdgeTX targets
+## Color EdgeTX targets
 
 | Mode | Export |
 | --- | --- |
@@ -125,4 +141,4 @@ The airplane exports were exercised using simulated telemetry and Lua API stubs.
 ## Share
 
 To share the editor, send the extracted index.html or the full editor ZIP. To host a static site, extract the editor ZIP into your site root. No secrets or environment variables are needed.
-Local saves stay in browser storage. Exported designs and radio ZIPs may contain model names, telemetry mappings and settings. Review them before sharing. The editor ZIP’s ignore rules exclude generated JSON and ZIP files from ordinary Git adds.
+Local saves stay in browser storage. Exported designs and radio ZIPs may contain monochrome pictures, model names, telemetry mappings and settings. Review them before sharing. The editor ZIP’s ignore rules exclude generated JSON and ZIP files from ordinary Git adds.
